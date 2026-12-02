@@ -328,6 +328,7 @@ textarea{min-height:90px;resize:vertical}
 .boxes label:has(input:focus-visible){outline:2px solid var(--copper-2);outline-offset:2px}
 .formnote{font-size:.88rem;color:var(--muted);font-weight:400}
 .err{color:var(--copper-2);font-size:.92rem}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:900px){.contact .in{grid-template-columns:1fr}}
 @media (max-width:560px){form{grid-template-columns:1fr}}
 
@@ -651,11 +652,13 @@ r.setAttribute('data-motion',m);})();
         </div>
       </fieldset>
       <label class="full">הערות<textarea id="f-note" maxlength="500"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>לא למלא<input id="f-hp" tabindex="-1" autocomplete="off"></label></div>
       <p class="err full" id="f-err" role="alert" hidden></p>
       <div class="full" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
-        <button class="btn pri" type="submit">שליחה בוואטסאפ</button>
-        <span class="formnote">הפרטים נפתחים כהודעת וואטסאפ מוכנה לאליהו.</span>
+        <button class="btn pri" type="submit">שליחה</button>
+        <span class="formnote">הפרטים נשלחים אלינו, ונפתחת גם הודעת וואטסאפ מוכנה לאליהו.</span>
       </div>
+      <p class="formnote full" id="f-sent" role="status" hidden></p>
       <p class="formnote full" id="f-link" role="status" hidden>אם וואטסאפ לא נפתח: <a id="f-a" href="#" target="_blank" rel="noopener">פתחו את ההודעה כאן</a>, או התקשרו ל-050-566-3330.</p>
     </form>
     </div>
@@ -768,6 +771,21 @@ r.setAttribute('data-motion',m);})();
 <script>
 (function(){
   var form=document.getElementById('lead');
+  /* the details also go to our mailbox through a mail-forwarding service; WhatsApp opens as before */
+  var MAIL='https://formsubmit.co/ajax/b459c8338c4ff44e3e6f8c6755d3b0bf', lastSent='';
+  function say(text){var el=document.getElementById('f-sent');el.textContent='';el.hidden=false;setTimeout(function(){el.textContent=text;},30);}
+  function mail(data){
+    var body=JSON.stringify(data);
+    if(body===lastSent||!window.fetch){return;}
+    document.getElementById('f-sent').hidden=true;
+    var ctl=window.AbortController?new AbortController():null;
+    var timer=setTimeout(function(){if(ctl){ctl.abort();}},15000);
+    fetch(MAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:body,keepalive:true,signal:ctl?ctl.signal:undefined})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true'){throw new Error('refused');}});})
+      .then(function(){lastSent=body;say('הפרטים הגיעו אלינו. נחזור אליכם בהקדם.');})
+      .catch(function(){say('הפרטים לא נשלחו אלינו במייל. שלחו את הודעת הוואטסאפ שנפתחה, או התקשרו ל-050-566-3330.');})
+      .then(function(){clearTimeout(timer);});
+  }
   function mark(id,bad){var el=document.getElementById(id);if(bad){el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby','f-err');}else{el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');}}
   ['f-name','f-phone'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){mark(id,false);if(!form.querySelector('[aria-invalid]')){document.getElementById('f-err').hidden=true;}});});
   form.addEventListener('submit',function(e){
@@ -795,6 +813,14 @@ r.setAttribute('data-motion',m);})();
     var url='https://wa.me/972505663330?text='+encodeURIComponent(lines.join('\n'));
     var a=document.getElementById('f-a'); a.href=url;
     link.hidden=false;
+    if(!v('f-hp')){
+      var data={_subject:'פנייה חדשה מהאתר ERZNG: '+name,_template:'table',_captcha:'false','שם':name,'טלפון':phone};
+      if(v('f-company')) data['חברה']=v('f-company');
+      if(v('f-size')) data['מספר עובדים']=v('f-size');
+      if(topics.length) data['מעניין אותי']=topics.join(', ');
+      if(v('f-note')) data['הערות']=v('f-note');
+      mail(data);
+    }
     window.open(url,'_blank','noopener');
   });
 })();
