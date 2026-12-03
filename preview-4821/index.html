@@ -25,6 +25,8 @@
 <meta name="twitter:description" content="מערכת אחת לניהול כוח אדם, שירותי קרקע ונוכחות מבוססת מיקום.">
 <meta name="twitter:image" content="https://erzng.com/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ERZNG","url":"https://erzng.com/","logo":"https://erzng.com/apple-touch-icon.png","contactPoint":{"@type":"ContactPoint","telephone":"+972-50-566-3330","contactType":"sales","availableLanguage":"he"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ERZNG","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"he","url":"https://erzng.com/","description":"מערכת אחת לניהול כוח אדם, שירותי קרקע ונוכחות מבוססת מיקום: שעות, תלושים, דיור, חשבוניות והתחשבנות בין חברות."}</script>
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Rubik:wght@500;700;800&family=Assistant:wght@400;600&display=swap">
@@ -334,8 +336,13 @@ textarea{min-height:90px;resize:vertical}
 
 /* footer and floating */
 footer{border-top:1px solid var(--hair);padding-block:30px calc(30px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.92rem;background:rgba(14,16,19,.9)}
-footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
-footer nav{display:flex;gap:18px}
+footer .in{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:28px 32px;align-items:start}
+.f-brand p{margin-top:10px;max-width:34ch}
+footer nav{display:grid;justify-items:start}
+footer nav b{font-family:var(--head);color:var(--fg);font-size:.98rem;margin-bottom:4px}
+footer .ltr{direction:ltr}
+footer .copy{grid-column:1/-1;border-top:1px solid var(--hair);padding-top:18px}
+.mbar{display:none}
 footer nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}footer .brand{min-height:44px}.person .num{display:inline-flex;align-items:center;min-height:44px}footer nav a:hover{color:var(--fg)}
 .wa{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:calc(20px + env(safe-area-inset-left,0px));width:56px;height:56px;border-radius:50%;background:#1a9e4b;display:grid;place-items:center;box-shadow:0 10px 30px -8px #000;z-index:15;transition:transform .25s var(--ease),opacity .25s,visibility .25s}
 .wa:hover{transform:scale(1.08)}
@@ -346,6 +353,140 @@ footer nav a{text-decoration:none;display:inline-flex;align-items:center;min-hei
 html[data-motion=off] .mo .play{display:block}html[data-motion=off] .mo .pause{display:none}
 main:focus{outline:none}
 .away,.away *,.away *::before,.away *::after{animation-play-state:paused!important}
+
+/* tabs */
+.tabs{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:28px;padding:6px;border-radius:999px;background:rgba(10,12,15,.6);border:1px solid var(--hair);max-width:100%}
+.tabs button{font:inherit;font-family:var(--head);font-weight:700;font-size:.98rem;color:var(--muted);background:none;border:0;border-radius:999px;padding:0 20px;min-height:44px;cursor:pointer;transition:color .25s,background .25s}
+.tabs button:hover{color:var(--fg)}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,#e39a55,#c97a36);color:var(--copper-ink)}
+html:not(.js) .tabs{display:none}
+.pane{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:center;margin-top:28px}
+html.js .pane[hidden]{display:none}
+html:not(.js) .pane+.pane{margin-top:56px}
+.pane .checks{margin-top:0}
+.show .ldp,.faq .ldp{margin-top:14px;color:#c1c8d2;font-size:1.12rem;max-width:54ch}
+.faq .ldp a{color:var(--copper-2)}
+.hint{margin-top:14px;color:var(--muted);font-size:.95rem}
+
+/* sample screens */
+.win{border-radius:20px;border:1px solid var(--hair);background:linear-gradient(180deg,#1d2129,#14171c);box-shadow:0 50px 90px -50px #000;overflow:hidden}
+.win-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(10,12,15,.45)}
+.win-top b{font-family:var(--head);font-size:1.02rem}
+.dots{display:inline-flex;gap:6px;direction:ltr}
+.dots i{width:9px;height:9px;border-radius:50%;background:#3a404b}
+.sel{font-size:.86rem;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:#c9cfd8;background:rgba(255,255,255,.03)}
+.demo{margin-inline-start:auto;font-size:.8rem;font-weight:600;color:var(--copper-2);padding:3px 10px;border-radius:999px;border:1px dashed rgba(217,139,69,.5)}
+table.grid{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.grid th{text-align:start;font-weight:600;font-size:.82rem;color:var(--muted);padding:12px 10px 8px}
+.grid td{padding:11px 10px;border-top:1px solid rgba(42,47,56,.7);font-size:.95rem;white-space:nowrap}
+.grid td:first-child{white-space:normal}
+.grid th:first-child,.grid td:first-child{padding-inline-start:18px}
+.grid th:last-child,.grid td:last-child{padding-inline-end:18px}
+.grid tr.hot td{background:rgba(217,139,69,.07)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:.84rem;font-weight:600;color:var(--ok);white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.hold{color:var(--copper-2)}
+.pill.off{color:var(--muted)}
+.win-foot{display:flex;flex-wrap:wrap;gap:8px 22px;padding:13px 18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;background:rgba(10,12,15,.3)}
+.win-foot b{color:var(--fg);font-family:var(--head)}
+.match{display:flex;align-items:center;gap:14px;justify-content:space-between;margin:14px 18px 18px;padding:14px 16px;border-radius:14px;border:1px solid rgba(217,139,69,.4);background:rgba(217,139,69,.08)}
+.match b{display:block;font-family:var(--head)}
+.match span{color:var(--muted);font-size:.9rem}
+.match i{font-style:normal;font-family:var(--head);font-weight:700;font-size:.9rem;padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,#e39a55,#c97a36);color:var(--copper-ink);white-space:nowrap}
+.apts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px}
+.apt{display:grid;gap:4px;align-content:start;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(10,12,15,.4)}
+.apt b{font-family:var(--head)}
+.apt small{color:var(--muted);font-size:.84rem}
+.apt .pill{white-space:normal}
+.beds{display:flex;gap:5px;margin-block:10px 8px}
+.beds i{flex:1;height:22px;max-width:26px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.beds i.on{background:rgba(217,139,69,.5);border-color:rgba(217,139,69,.7)}
+.ctl{list-style:none;padding:8px 18px;margin:0}
+.ctl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-top:1px solid rgba(42,47,56,.7)}
+.ctl li:first-child{border-top:0}
+.cnt{min-width:38px;height:38px;padding-inline:8px;border-radius:11px;display:grid;place-items:center;font-family:var(--head);font-weight:700;color:var(--ok);background:rgba(87,194,154,.1);border:1px solid rgba(87,194,154,.28)}
+.cnt.hold{color:var(--copper-2);background:rgba(217,139,69,.12);border-color:rgba(217,139,69,.3)}
+.ctl b{display:block;font-family:var(--head);font-size:.98rem}
+.ctl small{color:var(--muted);font-size:.86rem}
+.decide{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 18px;border-top:1px solid var(--line);background:rgba(10,12,15,.3);font-size:.9rem;color:var(--muted)}
+.decide i{font-style:normal;font-weight:600;font-size:.86rem;color:var(--fg);padding:5px 13px;border-radius:999px;border:1px solid var(--line)}
+.decide i:first-of-type{border-color:rgba(217,139,69,.6);color:var(--copper-2)}
+
+/* today and with the system */
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:56px;text-align:start}
+.ba-col{padding:26px;border-radius:22px;border:1px solid var(--line);background:rgba(20,23,28,.7);display:grid;gap:18px;align-content:start}
+.ba-col>b{font-family:var(--head);font-size:1.15rem;color:var(--muted)}
+.ba-col p{color:var(--muted);font-size:.98rem}
+.ba-col.new{border-color:rgba(217,139,69,.45);background:linear-gradient(180deg,rgba(40,31,23,.7),rgba(20,23,28,.8))}
+.ba-col.new>b{color:var(--copper-2)}
+.mess,.line{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:center;min-height:96px}
+.mess li{padding:7px 13px;border-radius:10px;border:1px dashed #4a515d;color:#aeb5c0;font-size:.92rem;font-weight:600;background:rgba(255,255,255,.02)}
+.mess li:nth-child(odd){transform:rotate(-2.5deg)}
+.mess li:nth-child(3n){transform:rotate(3deg) translateY(4px)}
+.mess li:nth-child(4){transform:rotate(1.5deg) translateY(-3px)}
+.line{gap:10px 0}
+.line li{position:relative;display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;border:1px solid rgba(217,139,69,.5);color:var(--copper-2);font-size:.92rem;font-weight:600;background:rgba(217,139,69,.08)}
+.line li+li{margin-inline-start:22px}
+.line li+li::before{content:"";position:absolute;inset-inline-end:100%;top:50%;width:22px;height:2px;background:var(--copper)}
+.line li:last-child{background:linear-gradient(135deg,#e39a55,#c97a36);color:var(--copper-ink);border-color:transparent}
+
+/* demo band and roles */
+.band{padding-block:0 clamp(56px,8vw,96px)}
+.band-box{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between;padding:clamp(26px,4vw,44px);border-radius:26px;border:1px solid rgba(217,139,69,.4);background:linear-gradient(120deg,rgba(48,35,24,.75),rgba(21,24,29,.9) 60%)}
+.band-box h2{font-size:clamp(1.5rem,2.8vw,2.2rem)}
+.band-box p{margin-top:8px;color:#c1c8d2;font-size:1.08rem}
+.band-box .cta{margin-top:0}
+.btn.num{font-family:var(--latin);font-weight:600;direction:ltr}
+.roles-sec{padding-top:0}
+.pane.role{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+.role-say{padding:clamp(22px,3vw,34px);border-radius:22px;background:linear-gradient(180deg,rgba(29,33,41,.85),rgba(20,23,28,.85));border:1px solid var(--line)}
+.role-say h3{font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.25}
+.role-say p{margin-top:12px;color:#c1c8d2;font-size:1.08rem}
+
+/* more cards, questions, next steps */
+.more{margin-top:12px}
+.more summary,.qa summary{list-style:none;cursor:pointer}
+.more summary::-webkit-details-marker,.qa summary::-webkit-details-marker{display:none}
+.more summary::after,.qa summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--copper-2);border-bottom:2px solid var(--copper-2);transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--ease)}
+.more[open] summary::after,.qa[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.more summary{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-family:var(--head);font-weight:700;font-size:.96rem;color:var(--copper-2);background:rgba(10,12,15,.4)}
+.more summary:hover{border-color:rgba(217,139,69,.6)}
+.more .acts{margin-top:12px}
+.seg-cta{margin-top:22px}
+.seg-cta a{color:var(--copper-2);font-weight:600;text-underline-offset:4px}
+.faq .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.qas{border-top:1px solid var(--line)}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 4px;font-family:var(--head);font-weight:700;font-size:1.1rem;min-height:44px}
+.qa summary::after{margin-inline-end:6px}
+.qa summary:hover{color:var(--copper-2)}
+.qa p{padding:0 4px 20px;color:#c1c8d2;max-width:62ch}
+.next{margin-top:24px}
+.next b{font-family:var(--head)}
+.next ol{list-style:none;padding:0;margin-top:12px;display:grid;gap:10px;counter-reset:n}
+.next li{counter-increment:n;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;color:#c1c8d2}
+.next li::before{content:counter(n);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--latin);font-weight:600;font-size:.8rem;color:var(--copper-2);border:1px solid rgba(217,139,69,.45)}
+.logs{list-style:none;padding:0;margin-top:6px;display:grid;gap:6px}
+.logs li{display:flex;gap:10px;align-items:baseline;font-size:.9rem;color:#c1c8d2;padding:7px 11px;border-radius:9px;background:rgba(10,12,15,.5);border:1px solid var(--line)}
+.logs span{font-variant-numeric:tabular-nums;color:var(--copper-2);font-weight:600}
+@media (max-width:900px){
+  .pane,.pane.role,.faq .in,.ba{grid-template-columns:1fr}
+  .ba{margin-top:40px}
+}
+@media (max-width:560px){
+  .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:22px;width:100%}
+  .tabs button{padding:0 8px;font-size:.94rem;border-radius:16px}
+  .hm{display:none}
+  .grid td{font-size:.9rem;padding:10px 7px}
+  .grid th{padding-inline:7px}
+  .grid th:first-child,.grid td:first-child{padding-inline-start:14px}
+  .grid th:last-child,.grid td:last-child{padding-inline-end:14px}
+  .apts{grid-template-columns:1fr}
+  .match{flex-direction:column;align-items:flex-start}
+  .ctl li{grid-template-columns:auto minmax(0,1fr)}
+  .ctl li .pill{grid-column:2}
+  .band-box .cta,.band-box .cta .btn{width:100%;justify-content:center}
+}
 
 /* motion off: by the visitor's device setting or the button */
 @media (prefers-reduced-motion:reduce){
@@ -366,7 +507,16 @@ html[data-motion=off] .flow{transform:none}
   .hero-bg img{object-position:70% 30%}
   .mo{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
   footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-  body.atform .wa{opacity:0;visibility:hidden;pointer-events:none}
+  footer .in{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .f-brand{grid-column:1/-1}
+  .wa{display:none}
+  .mbar{display:flex;gap:8px;align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:16;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(14,16,19,.94);border-top:1px solid var(--hair);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform:translateY(110%);visibility:hidden;transition:transform .35s var(--ease),visibility .35s}
+  body.past:not(.atform) .mbar{transform:none;visibility:visible}
+  .mbar{justify-content:center}
+  .mbar .btn{flex:1;max-width:440px;justify-content:center;min-height:48px}
+  .mbar .sq{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--hair);background:var(--glass);color:var(--fg)}
+  .mbar{padding-left:66px}
+  body.past:not(.atform) .mo{bottom:calc(11px + env(safe-area-inset-bottom,0px));right:auto;left:12px;z-index:17;border-radius:14px}
 }
 @media (max-width:560px){
   .segs{grid-template-columns:1fr}
@@ -412,6 +562,10 @@ r.setAttribute('data-motion',m);})();
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10-6.500z"/></symbol>
+  <symbol id="wa-g" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
   <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></symbol>
 </svg>
 
@@ -427,10 +581,11 @@ r.setAttribute('data-motion',m);})();
   <div class="bar">
     <a class="brand" href="#top" aria-label="ERZNG, לראש העמוד"><svg aria-hidden="true" focusable="false" width="30" height="25"><use href="#logo"/></svg><b>ERZNG</b></a>
     <div class="links">
+      <a href="#screens">המערכת</a>
       <a href="#hr">ניהול כוח אדם</a>
       <a href="#ground">שירותי קרקע</a>
       <a href="#clock">נוכחות</a>
-      <a href="#month">איך זה עובד</a>
+      <a href="#faq">שאלות</a>
     </div>
     <a class="btn pri" href="#contact">קבעו הדגמה</a>
   </div>
@@ -446,9 +601,10 @@ r.setAttribute('data-motion',m);})();
       <p class="sub fu" style="--n:2">מערכת אחת לניהול כוח אדם, שירותי קרקע ונוכחות מבוססת מיקום. שעות, תלושים, דיור, חשבוניות והתחשבנות בין חברות, בלי לעבור בין חמש תוכנות ועשרה קבצי אקסל.</p>
       <div class="cta fu" style="--n:3">
         <a class="btn pri pulse" href="#contact">קבעו הדגמה</a>
-        <a class="btn ghost" href="#hr">מה יש במערכת</a>
+        <a class="btn ghost" href="#screens">ראו את המערכת</a>
       </div>
-      <div class="segs fu" style="--n:4" role="group" aria-label="שלושת התחומים">
+      <p class="hint fu" style="--n:4">בלי התחייבות. רואים את המערכת על תהליך החודש שלכם.</p>
+      <div class="segs fu" style="--n:5" role="group" aria-label="שלושת התחומים">
         <a href="#hr">ניהול כוח אדם<small>עובדים, שכר, חשבוניות</small></a>
         <a href="#ground">שירותי קרקע<small>היתרים, דיור, חיוב אתרים</small></a>
         <a href="#clock">מערכת נוכחות<small>החתמה לפי מיקום</small></a>
@@ -480,10 +636,113 @@ r.setAttribute('data-motion',m);})();
   <div class="in">
     <h2 class="rv">כל מה שקורה בחברת כוח אדם, תחת אותו גג</h2>
     <p class="lit" id="lit">כל תחום עובד לבד, וכולם מדברים זה עם זה: שעה שאושרה בשעון נכנסת לתלוש, ומשם לחשבונית.</p>
+    <div class="ba rv">
+      <div class="ba-col old">
+        <b>היום</b>
+        <ul class="mess"><li>אקסל שעות מהלקוח</li><li>תוכנת שכר</li><li>קובץ דירות</li><li>וואטסאפ למפקח</li><li>הנהלת חשבונות</li><li>אקסל גבייה</li></ul>
+        <p>אותו נתון מוקלד כמה פעמים, וטעות מתגלה רק כשהלקוח מתקשר על החשבונית.</p>
+      </div>
+      <div class="ba-col new">
+        <b>עם ERZNG</b>
+        <ol class="line"><li>שעה שאושרה</li><li>דוח שכר</li><li>תלוש</li><li>חשבונית</li><li>גבייה</li></ol>
+        <p>מקלידים פעם אחת, וכל שלב נבנה מהשלב שלפניו.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="seg pad" id="hr" style="padding-top:0">
+<section class="show pad" id="screens" style="padding-top:0">
+  <div class="in" data-tabs>
+    <div class="rv">
+      <h2>ככה זה נראה ביום עבודה</h2>
+      <p class="ldp">ארבעה מסכים מתוך המערכת. המספרים והשמות כאן הם דוגמה.</p>
+    </div>
+    <div class="tabs rv" role="tablist" aria-label="מסכים מתוך המערכת">
+      <button type="button" role="tab" id="t-sal" aria-controls="p-sal" aria-selected="true">דוח שכר</button>
+      <button type="button" role="tab" id="t-inv" aria-controls="p-inv" aria-selected="false">חשבוניות וגבייה</button>
+      <button type="button" role="tab" id="t-apt" aria-controls="p-apt" aria-selected="false">דירות</button>
+      <button type="button" role="tab" id="t-ctl" aria-controls="p-ctl" aria-selected="false">בקרות</button>
+    </div>
+
+    <div class="pane" role="tabpanel" id="p-sal" aria-labelledby="t-sal" tabindex="0">
+      <div class="win rv" role="img" aria-label="מסך לדוגמה: דוח שכר חודשי של אתר, עם שעות, ברוטו, ניכוי דירה, חלף פנסיה ופיצויים וסטטוס לכל עובד">
+        <div class="win-top"><span class="dots"><i></i><i></i><i></i></span><b>דוח שכר</b><span class="sel">נובמבר 2026</span><span class="sel">אתר בנייה לדוגמה</span><span class="demo">דוגמה</span></div>
+        <table class="grid">
+          <thead><tr><th>עובד</th><th>שעות</th><th>ברוטו</th><th class="hm">ניכוי דירה</th><th class="hm">חלף פנסיה ופיצויים</th><th>סטטוס</th></tr></thead>
+          <tbody>
+            <tr><td>עובד 1041</td><td>212</td><td>9,540 ₪</td><td class="hm">348 ₪</td><td class="hm">1,193 ₪</td><td><span class="pill">נבדק</span></td></tr>
+            <tr><td>עובד 1042</td><td>198</td><td>8,910 ₪</td><td class="hm">348 ₪</td><td class="hm">1,114 ₪</td><td><span class="pill">נבדק</span></td></tr>
+            <tr class="hot"><td>עובד 1043</td><td>186</td><td>8,370 ₪</td><td class="hm">232 ₪</td><td class="hm">1,046 ₪</td><td><span class="pill hold">חסר אישור</span></td></tr>
+            <tr><td>עובד 1044</td><td>204</td><td>9,180 ₪</td><td class="hm">348 ₪</td><td class="hm">1,148 ₪</td><td><span class="pill">נבדק</span></td></tr>
+          </tbody>
+        </table>
+        <div class="win-foot"><span><b>38</b> עובדים</span><span><b>7,412</b> שעות</span><span><b>2</b> מחכים לבדיקה</span></div>
+      </div>
+      <ul class="checks">
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-clock"/></svg></div><div><b>נבנה מהשעות שאושרו</b><span>בלי הקלדה כפולה: השעות מהשעון או מהלקוח הופכות לשורות בדוח.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-calc"/></svg></div><div><b>דיור וחלף פנסיה בפנים</b><span>ניכוי הדירה מחושב לפי ימי מגורים, וחלף פנסיה ופיצויים לפי התעריף.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-doc"/></svg></div><div><b>עובר להפקת תלושים</b><span>אחרי שהדוח נבדק וננעל, הוא עובר להפקת התלושים.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="pane" role="tabpanel" id="p-inv" aria-labelledby="t-inv" tabindex="0">
+      <div class="win rv" role="img" aria-label="מסך לדוגמה: רשימת חשבוניות עם הסכום, מה שולם והסטטוס, והצעה להתאמת תשלום לחשבונית">
+        <div class="win-top"><span class="dots"><i></i><i></i><i></i></span><b>חשבוניות וגבייה</b><span class="sel">נובמבר 2026</span><span class="demo">דוגמה</span></div>
+        <table class="grid">
+          <thead><tr><th>לקוח</th><th class="hm">חשבונית</th><th>סכום</th><th class="hm">שולם</th><th>סטטוס</th></tr></thead>
+          <tbody>
+            <tr><td>אתר בנייה לדוגמה</td><td class="hm">2031</td><td>412,300 ₪</td><td class="hm">412,300 ₪</td><td><span class="pill">שולם</span></td></tr>
+            <tr class="hot"><td>מפעל לדוגמה</td><td class="hm">2032</td><td>186,450 ₪</td><td class="hm">120,000 ₪</td><td><span class="pill hold">שולם חלקית</span></td></tr>
+            <tr><td>חברת שירותים לדוגמה</td><td class="hm">2033</td><td>94,120 ₪</td><td class="hm">0 ₪</td><td><span class="pill off">ממתין</span></td></tr>
+          </tbody>
+        </table>
+        <div class="match"><div><b>נכנס תשלום של 66,450 ₪</b><span>הצעה: להתאים לחשבונית 2032, היתרה שנשארה פתוחה.</span></div><i>התאמה</i></div>
+      </div>
+      <ul class="checks">
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-receipt"/></svg></div><div><b>חשבונית מתוך דוח השכר</b><span>לכל לקוח ולכל אתר, כולל חשבונית השלמה או זיכוי.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-check"/></svg></div><div><b>כל תשלום מוצא את החשבונית שלו</b><span>תשלום שלא מתאים מקבל הצעה להתאמה, ואתם מאשרים.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-bell"/></svg></div><div><b>רואים מה פתוח</b><span>מה שולם, מה שולם חלקית ומה מחכה, לכל לקוח.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="pane" role="tabpanel" id="p-apt" aria-labelledby="t-apt" tabindex="0">
+      <div class="win rv" role="img" aria-label="מסך לדוגמה: שלוש דירות עם התפוסה של כל אחת, ומספר ימי המגורים לחיוב האתר">
+        <div class="win-top"><span class="dots"><i></i><i></i><i></i></span><b>דירות ומגורים</b><span class="sel">נובמבר 2026</span><span class="demo">דוגמה</span></div>
+        <div class="apts">
+          <div class="apt"><b>דירה 12</b><small>רחוב לדוגמה 8</small><div class="beds"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span class="pill">מלאה, 6 מתוך 6</span></div>
+          <div class="apt"><b>דירה 7</b><small>רחוב לדוגמה 21</small><div class="beds"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span class="pill hold">מיטה פנויה, 5 מתוך 6</span></div>
+          <div class="apt"><b>דירה 3</b><small>רחוב לדוגמה 4</small><div class="beds"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span class="pill hold">חריגת חשמל החודש</span></div>
+        </div>
+        <div class="win-foot"><span><b>14</b> דיירים</span><span><b>412</b> ימי מגורים לחיוב</span><span><b>1</b> ביקורת השבוע</span></div>
+      </div>
+      <ul class="checks">
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-home"/></svg></div><div><b>מי גר איפה, ומאיזה תאריך</b><span>תפוסה, כניסות ויציאות לכל דירה.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-cal"/></svg></div><div><b>חיוב לפי ימי מגורים</b><span>האתר מחויב לפי הימים בפועל, והעובד רואה ניכוי יחסי בתלוש.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-camera"/></svg></div><div><b>חשמל, קנסות וביקורות</b><span>חריגות וביקורות עם תמונות נשמרות בהיסטוריה של הדירה.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="pane" role="tabpanel" id="p-ctl" aria-labelledby="t-ctl" tabindex="0">
+      <div class="win rv" role="img" aria-label="מסך לדוגמה: רשימת בקרות לפני סגירת חודש, עם מספר המקרים בכל בקרה והחלטת מנהל">
+        <div class="win-top"><span class="dots"><i></i><i></i><i></i></span><b>בקרות לפני סגירת חודש</b><span class="sel">נובמבר 2026</span><span class="demo">דוגמה</span></div>
+        <ul class="ctl">
+          <li><span class="cnt hold">1</span><div><b>אתר בלי חשבונית החודש</b><small>היה פעיל בחודש שעבר</small></div><span class="pill hold">מחכה להחלטה</span></li>
+          <li><span class="cnt hold">3</span><div><b>עובדים בלי שעות</b><small>משויכים לאתר, בלי החתמה</small></div><span class="pill hold">לבדיקה</span></li>
+          <li><span class="cnt hold">2</span><div><b>ביטוח לא תואם</b><small>מול הקובץ של חברת הביטוח</small></div><span class="pill hold">לבדיקה</span></li>
+          <li><span class="cnt">0</span><div><b>שינויים אחרי נעילה</b><small>אין שינויים החודש</small></div><span class="pill">תקין</span></li>
+        </ul>
+        <div class="decide"><span>מנהל מחליט:</span><i>לאשר</i><i>לשנות</i><i>לבטל</i></div>
+      </div>
+      <ul class="checks">
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-shield"/></svg></div><div><b>רשימה אחת לפני סגירה</b><span>אתר בלי חשבונית, עובד בלי שעות, שינוי אחרי נעילה.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-pen"/></svg></div><div><b>מנהל מחליט, עם הסבר</b><span>לכל חריגה יש סיבה והחלטה: לאשר, לשנות או לבטל.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-umbrella"/></svg></div><div><b>גם הביטוח בפנים</b><span>השוואה חודשית מול הקבצים של חברת הביטוח.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="seg pad" id="hr">
   <div class="in">
     <div class="seg-media">
       <figure class="photo rvc">
@@ -498,18 +757,25 @@ r.setAttribute('data-motion',m);})();
         <h2>ניהול כוח אדם</h2>
         <p>מהקליטה של העובד, דרך השכר והתלוש, ועד החשבונית ללקוח וההתחשבנות בין החברות בקבוצה.</p>
       </header>
-      <div class="acts" data-spot data-stagger>
+      <div class="spot" data-spot>
+      <div class="acts" data-stagger>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-id"/></svg></div><b>תיק עובד מלא</b><span>דרכון, אשרה, מסמכים והעסקות. צילום הדרכון נקרא אוטומטית, והמפקח מקבל התראה לפני שאשרה מסתיימת.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-clock"/></svg></div><b>קליטת שעות מכל מקור</b><span>מהשעון, מהלקוח או מקובץ, עם המרה אוטומטית לשעות של דוח השכר.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-doc"/></svg></div><b>תלושים אוטומטיים</b><span>דוח השכר נבנה מהשעות, מהדיור ומהתעריפים, כולל חלף פנסיה ופיצויים לעובדים זרים, ועובר להפקת תלושים.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-receipt"/></svg></div><b>חשבוניות וחיובי לקוח</b><span>חשבונית לכל לקוח מתוך דוח השכר, חשבונית השלמה או זיכוי, וקבלה על כל תשלום.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-check"/></svg></div><b>גבייה והתאמות</b><span>כל תשלום שנכנס מותאם לחשבונית שלו. מה שלא מתאים מגיע לרשימה עם הצעה להתאמה.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-swap"/></svg></div><b>התחשבנות בין חברות ותאגידים</b><span>קיזוזים בין החברות בקבוצה ורשימת חשבוניות לכל צד, עם אישור מנהל לפני סגירה.</span></div>
+      </div>
+      <details class="more"><summary>עוד 4 יכולות</summary>
+      <div class="acts" data-stagger>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-shield"/></svg></div><b>בקרות לפני סגירת חודש</b><span>אתר בלי חשבונית, עובד בלי שעות, שינוי אחרי נעילה: הכל ברשימה אחת, ומנהל מחליט.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-umbrella"/></svg></div><b>ביטוח עובדים</b><span>השוואה חודשית מול קבצי חברת הביטוח: מי מבוטח, מי חסר, ומה לא תואם.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-chart"/></svg></div><b>רווחיות ועמלות</b><span>רווח לפי אתר, לקוח, מפקח וחברה, ועמלות למגייסים ולמפקחים, עם ייצוא לאקסל.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-pen"/></svg></div><b>חתימה דיגיטלית</b><span>העובד מקבל קישור לטלפון וחותם על המסמכים, בלי להגיע למשרד.</span></div>
       </div>
+      </details>
+      </div>
+      <p class="seg-cta rv"><a href="#contact">רוצים לראות את זה על התהליך שלכם? קבעו הדגמה</a></p>
     </div>
   </div>
 </section>
@@ -529,16 +795,23 @@ r.setAttribute('data-motion',m);})();
         <h2>שירותי קרקע</h2>
         <p>עובדים שעובדים אצל הלקוח על ההיתר שלו, ואתם נותנים להם דירה ושירותים. המערכת יודעת מי גר איפה, כמה ימים, ומה לחייב כל אתר.</p>
       </header>
-      <div class="acts" data-spot data-stagger>
+      <div class="spot" data-spot>
+      <div class="acts" data-stagger>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-pin"/></svg></div><b>שיבוץ עובדים על היתר האתר</b><span>כל עובד משויך לאתר ולתבנית התעריף שלו, יום אחר יום, בלי כפילויות.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-home"/></svg></div><b>דירות ומגורים</b><span>מי גר באיזו דירה ומאיזה תאריך, תפוסה, כניסה ויציאה, ושיבוץ לדירה גם דרך הבוט.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-calc"/></svg></div><b>חיוב אתר לפי תעריף</b><span>החיוב מחושב לפי ימי מגורים ותבנית התעריף של האתר, כולל חלוקת מע"מ לפי אתר.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-building"/></svg></div><b>חשבונית לאתר בלחיצה</b><span>יצירה, נעילה והפקה של חשבונית לכל אתר, וזיכוי שמוריד את שכר הדירה כשצריך.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-cal"/></svg></div><b>שכר דירה בתלוש</b><span>ניכוי יחסי לפי ימים בתלוש של העובד, עם מעקב אחרי מה שנוכה יותר או פחות.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-bolt"/></svg></div><b>חשמל, קנסות ושירותים כלולים</b><span>חריגת חשמל, קנסות ותיקונים לכל דירה, ופריטים שכלולים בשכר הדירה לא מחויבים פעמיים.</span></div>
+      </div>
+      <details class="more"><summary>עוד 2 יכולות</summary>
+      <div class="acts" data-stagger>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-camera"/></svg></div><b>ביקורת דירה עם תמונות</b><span>תמונות של מצב הדירה בכל ביקורת, וההיסטוריה נשמרת לכל דירה.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-bell"/></svg></div><b>גבייה ומעקב חובות</b><span>מה שולם ומה פתוח לכל אתר ולכל דייר, עם התראה על כל חוב שנשאר.</span></div>
       </div>
+      </details>
+      </div>
+      <p class="seg-cta rv"><a href="#contact">רוצים לראות את זה על התהליך שלכם? קבעו הדגמה</a></p>
     </div>
   </div>
 </section>
@@ -589,6 +862,57 @@ r.setAttribute('data-motion',m);})();
   </div>
 </section>
 
+<section class="band">
+  <div class="in"><div class="band-box rv">
+    <div><h2>הכי קל להבין את זה בהדגמה</h2><p>מראים לכם חודש שלם, מההחתמה ועד הגבייה, על התהליך שלכם.</p></div>
+    <div class="cta"><a class="btn pri" href="#contact">קבעו הדגמה</a><a class="btn ghost num" href="tel:+972505663330" aria-label="טלפון לאליהו: 050-566-3330">050-566-3330</a></div>
+  </div></div>
+</section>
+
+<section class="roles-sec pad" id="roles">
+  <div class="in" data-tabs>
+    <h2 class="rv">מה כל אחד מקבל</h2>
+    <div class="tabs rv" role="tablist" aria-label="לפי תפקיד">
+      <button type="button" role="tab" id="t-r1" aria-controls="p-r1" aria-selected="true">מנהל החברה</button>
+      <button type="button" role="tab" id="t-r2" aria-controls="p-r2" aria-selected="false">חשבות שכר</button>
+      <button type="button" role="tab" id="t-r3" aria-controls="p-r3" aria-selected="false">מפקח אתר</button>
+      <button type="button" role="tab" id="t-r4" aria-controls="p-r4" aria-selected="false">העובד</button>
+    </div>
+    <div class="pane role" role="tabpanel" id="p-r1" aria-labelledby="t-r1" tabindex="0">
+      <div class="role-say"><h3>רואה את החודש כולו במסך אחד</h3><p>כמה הרוויח כל אתר, מה עוד פתוח לגבייה, ומה מחכה להחלטה שלו לפני שסוגרים.</p></div>
+      <ul class="checks">
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-chart"/></svg></div><div><b>רווחיות לפי אתר, לקוח ומפקח</b><span>כולל עמלות, עם ייצוא לאקסל.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-shield"/></svg></div><div><b>בקרות ואישורים לפני סגירת חודש</b><span>שום חריגה לא נסגרת בלי החלטה.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-sheet"/></svg></div><div><b>שואל את העוזר החכם</b><span>ומקבל תשובה בעברית או קובץ אקסל.</span></div></li>
+      </ul>
+    </div>
+    <div class="pane role" role="tabpanel" id="p-r2" aria-labelledby="t-r2" tabindex="0">
+      <div class="role-say"><h3>הדוח נבנה לבד, ונשאר רק לבדוק</h3><p>במקום להעתיק שעות מקבצים, עוברים על מה שהמערכת סימנה ומאשרים.</p></div>
+      <ul class="checks">
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-clock"/></svg></div><div><b>שעות מכל מקור</b><span>מהשעון, מהלקוח או מקובץ, עם המרה לשעות של דוח השכר.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-calc"/></svg></div><div><b>ניכוי דירה וחלף פנסיה מחושבים</b><span>לפי ימי מגורים ולפי התעריף של האתר.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-check"/></svg></div><div><b>מה שחסר מופיע לפני הסגירה</b><span>עובד בלי שעות או אתר בלי חשבונית לא מתפספסים.</span></div></li>
+      </ul>
+    </div>
+    <div class="pane role" role="tabpanel" id="p-r3" aria-labelledby="t-r3" tabindex="0">
+      <div class="role-say"><h3>רואה רק את האתרים והעובדים שלו</h3><p>כל מה שהוא צריך בשטח, בלי גישה למה שלא שייך לו.</p></div>
+      <ul class="checks">
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-bell"/></svg></div><div><b>העובדים המבוטחים שלו ברשימה אחת</b><span>כולל האשרה של כל עובד ואילו תמונות חסרות.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-pin"/></svg></div><div><b>אישור החתמות חריגות</b><span>החתמה מחוץ לרדיוס מחכה לאישור שלו.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-home"/></svg></div><div><b>שיבוץ עובד לדירה</b><span>מהמערכת, או דרך הבוט.</span></div></li>
+      </ul>
+    </div>
+    <div class="pane role" role="tabpanel" id="p-r4" aria-labelledby="t-r4" tabindex="0">
+      <div class="role-say"><h3>הכל מהטלפון, בשפה שלו</h3><p>קישור אישי שנפתח בדפדפן. לא צריך להתקין שום דבר.</p></div>
+      <ul class="checks">
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-link"/></svg></div><div><b>מחתים כניסה ויציאה</b><span>בכפתור אחד, והמיקום נבדק רק ברגע ההחתמה.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-pen"/></svg></div><div><b>חותם על מסמכים</b><span>בלי להגיע למשרד.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-globe"/></svg></div><div><b>עברית, אנגלית או תאית</b><span>העובד מאשר ורואה הכל בשפה שלו.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="plat pad">
   <div class="in">
     <h2 class="rv">בנוי לעבודה של משרד אמיתי</h2>
@@ -608,14 +932,38 @@ r.setAttribute('data-motion',m);})();
       </article>
       <article class="bx rv">
         <h3>כניסה מאובטחת</h3>
-        <p>קוד אימות במייל בכניסה, ויומן שינויים.</p>
+        <p>קוד אימות במייל, נוסף על הסיסמה.</p>
         <div class="code" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div>
       </article>
-      <article class="bx rv" style="grid-column:1/-1">
+      <article class="bx rv">
         <h3>גיבוי כל לילה</h3>
         <p>כל הנתונים והקבצים מגובים מחוץ למערכת, כל לילה.</p>
         <div class="nights" aria-hidden="true"><i>א׳</i><i>ב׳</i><i>ג׳</i><i>ד׳</i><i>ה׳</i><i>ו׳</i><i>ש׳</i></div>
       </article>
+      <article class="bx rv">
+        <h3>יומן שינויים</h3>
+        <p>כל שינוי נרשם: מי שינה, מה ומתי.</p>
+        <ul class="logs" aria-hidden="true"><li><span>09:12</span>עודכן תעריף של אתר</li><li><span>09:40</span>אושרה חשבונית</li><li><span>10:05</span>עובד שובץ לדירה</li></ul>
+      </article>
+      <article class="bx rv">
+        <h3>שלוש שפות לעובד</h3>
+        <p>הקישורים של העובדים נפתחים בשפה שלהם.</p>
+        <div class="roles" aria-hidden="true"><span>עברית</span><span lang="en" dir="ltr">English</span><span lang="th" dir="ltr">ไทย</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="faq pad" id="faq">
+  <div class="in">
+    <div class="rv"><h2>שאלות ששואלים אותנו</h2><p class="ldp">לא מצאתם תשובה? <a href="#contact">כתבו לנו</a>, ואליהו יחזור אליכם.</p></div>
+    <div class="qas rv">
+      <details class="qa"><summary>העובדים צריכים להתקין אפליקציה?</summary><p>לא. כל עובד מקבל קישור אישי, והוא נפתח בדפדפן של הטלפון. המסכים של העובד בעברית, באנגלית או בתאית.</p></details>
+      <details class="qa"><summary>אפשר להתחיל רק עם תחום אחד?</summary><p>כן. ניהול כוח אדם, שירותי קרקע ומערכת הנוכחות עובדים כל אחד לבד, וכשמוסיפים תחום הם מדברים זה עם זה.</p></details>
+      <details class="qa"><summary>מאיפה מגיעות השעות?</summary><p>מהשעון של המערכת, מדוח שהלקוח שולח או מקובץ. המערכת ממירה אותן לשעות של דוח השכר.</p></details>
+      <details class="qa"><summary>מי רואה מה?</summary><p>ההרשאות הן לפי תפקיד: מפקח רואה רק את האתרים שלו, ופקידה רואה רק את המסכים שלה. הכניסה עם קוד אימות במייל, וכל שינוי נרשם ביומן.</p></details>
+      <details class="qa"><summary>מה קורה אם מגלים טעות אחרי שסגרנו חודש?</summary><p>חודש נעול לא משתנה בשקט. שינוי אחרי נעילה מופיע ברשימת הבקרות, ומנהל מחליט מה עושים איתו.</p></details>
+      <details class="qa"><summary>איפה הנתונים נשמרים?</summary><p>לכל לקוח סביבה נפרדת משלו. כל הנתונים והקבצים מגובים כל לילה מחוץ למערכת.</p></details>
     </div>
   </div>
 </section>
@@ -631,6 +979,10 @@ r.setAttribute('data-motion',m);})();
         <small>הדגמות ומכירות</small>
         <a class="num" href="tel:+972505663330" aria-label="טלפון לאליהו: 050-566-3330">050-566-3330</a>
         <a class="btn ghost" href="https://wa.me/972505663330?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20ERZNG" target="_blank" rel="noopener" aria-label="הודעה בוואטסאפ, נפתח בלשונית חדשה">הודעה בוואטסאפ</a>
+      </div>
+      <div class="next">
+        <b>מה קורה אחרי השליחה</b>
+        <ol><li>אליהו חוזר אליכם לתאם מועד.</li><li>רואים את המערכת על תהליך החודש שלכם.</li><li>מחליטים יחד מאיפה להתחיל.</li></ol>
       </div>
     </div>
     <div class="form-wrap rv">
@@ -669,17 +1021,25 @@ r.setAttribute('data-motion',m);})();
 
 <footer>
   <div class="in">
-    <a class="brand" href="#top" aria-label="ERZNG, לראש העמוד"><svg aria-hidden="true" focusable="false" width="24" height="20"><use href="#logo"/></svg><b style="font-size:1rem">ERZNG</b></a>
-    <span>© 2026 ERZNG. ניהול כוח אדם, שירותי קרקע ונוכחות</span>
-    <nav aria-label="מידע">
-      <a href="accessibility.html">הצהרת נגישות</a>
-      <a href="privacy.html">מדיניות פרטיות</a>
-    </nav>
+    <div class="f-brand">
+      <a class="brand" href="#top" aria-label="ERZNG, לראש העמוד"><svg aria-hidden="true" focusable="false" width="24" height="20"><use href="#logo"/></svg><b style="font-size:1rem">ERZNG</b></a>
+      <p>מערכת אחת לניהול כוח אדם, שירותי קרקע ונוכחות מבוססת מיקום.</p>
+    </div>
+    <nav aria-label="המערכת"><b>המערכת</b><a href="#screens">מסכים מהמערכת</a><a href="#hr">ניהול כוח אדם</a><a href="#ground">שירותי קרקע</a><a href="#clock">מערכת נוכחות</a><a href="#faq">שאלות נפוצות</a></nav>
+    <nav aria-label="יצירת קשר"><b>יצירת קשר</b><a href="#contact">קבעו הדגמה</a><a class="ltr" href="tel:+972505663330" aria-label="טלפון לאליהו: 050-566-3330">050-566-3330</a><a href="https://wa.me/972505663330?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20ERZNG" target="_blank" rel="noopener" aria-label="וואטסאפ לאליהו, נפתח בלשונית חדשה">וואטסאפ לאליהו</a></nav>
+    <nav aria-label="מידע"><b>מידע</b><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a></nav>
+    <p class="copy">© 2026 ERZNG. ניהול כוח אדם, שירותי קרקע ונוכחות</p>
   </div>
 </footer>
 
+<div class="mbar" id="mbar">
+  <a class="btn pri" href="#contact">קבעו הדגמה</a>
+  <a class="sq" href="https://wa.me/972505663330?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20ERZNG" target="_blank" rel="noopener" aria-label="וואטסאפ לאליהו, נפתח בלשונית חדשה"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" width="24" height="24" fill="#57c29a"><use href="#wa-g"/></svg></a>
+  <a class="sq" href="tel:+972505663330" aria-label="טלפון לאליהו: 050-566-3330"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-phone"/></svg></a>
+</div>
+
 <a class="wa" href="https://wa.me/972505663330?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20ERZNG" target="_blank" rel="noopener" aria-label="וואטסאפ לאליהו, נפתח בלשונית חדשה">
-  <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+  <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="#fff"><use href="#wa-g"/></svg>
 </a>
 
 <script>
@@ -725,7 +1085,7 @@ r.setAttribute('data-motion',m);})();
     ticking=false;
     var y=W.pageYOffset, vh=W.innerHeight, max=D.documentElement.scrollHeight-vh;
     prog.style.setProperty('--sp',max>0?clamp(y/max):0);
-    nav.classList.toggle('scrolled',y>30);
+    nav.classList.toggle('scrolled',y>30);D.body.classList.toggle('past',y>vh*.7);
     var cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<vh*.45)cur=i;});
     links.forEach(function(a,i){a.classList.toggle('cur',i===cur);});
     if(off()){lit.classList.remove('live');rail.classList.remove('live');rail.style.setProperty('--p',1);return;}
@@ -750,6 +1110,17 @@ r.setAttribute('data-motion',m);})();
     hero.addEventListener('pointermove',function(e){if(off())return;var r=flow.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/W.innerWidth,dy=(e.clientY-(r.top+r.height/2))/W.innerHeight;flow.style.setProperty('--ry',(dx*14).toFixed(2)+'deg');flow.style.setProperty('--rx',(dy*-10).toFixed(2)+'deg');flow.style.setProperty('--px',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');flow.style.setProperty('--py',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');},{passive:true});
     hero.addEventListener('pointerleave',function(){flow.style.setProperty('--rx','0deg');flow.style.setProperty('--ry','0deg');});
   }
+
+  /* tabs: product screens and roles */
+  $$('[data-tabs]').forEach(function(box){
+    var tabs=$$('[role=tab]',box), panes=tabs.map(function(b){return D.getElementById(b.getAttribute('aria-controls'));});
+    function pick(i,focus){tabs.forEach(function(b,k){var on=k===i;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;panes[k].hidden=!on;});if(focus){tabs[i].focus();}}
+    tabs.forEach(function(b,i){
+      b.addEventListener('click',function(){pick(i);});
+      b.addEventListener('keydown',function(e){var n=-1,L=tabs.length;if(e.key==='ArrowLeft'){n=(i+1)%L;}else if(e.key==='ArrowRight'){n=(i-1+L)%L;}else if(e.key==='Home'){n=0;}else if(e.key==='End'){n=L-1;}if(n>-1){e.preventDefault();pick(n,true);}});
+    });
+    pick(0);
+  });
 
   /* ticker: second copy for a seamless loop */
   var track=$('#track');track.innerHTML+=track.innerHTML;
