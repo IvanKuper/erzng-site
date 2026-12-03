@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="ERZNG: מערכת אחת לניהול כוח אדם, שירותי קרקע ונוכחות מבוססת מיקום. שעות, תלושים, דיור, חשבוניות והתחשבנות בין חברות.">
 <meta name="theme-color" content="#0e1013">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://erzng.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -41,7 +43,8 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,summary,label{-webkit-tap-highlight-color:rgba(217,139,69,.16)}
 body{background:var(--bg);color:var(--fg);font-family:Assistant,Rubik,Arial,sans-serif;font-size:1.0625rem;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -58,7 +61,7 @@ h2{font-size:clamp(1.9rem,3.8vw,3rem)}
 .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:linear-gradient(90deg,var(--copper-2),var(--copper));transform:scaleX(var(--sp,0));transform-origin:right center;pointer-events:none}
 
 /* buttons */
-.btn{position:relative;display:inline-flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;font-size:1rem;text-decoration:none;border-radius:999px;padding:13px 24px;border:1px solid transparent;cursor:pointer;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s,background .25s,border-color .25s}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-family:var(--head);font-weight:700;font-size:1rem;text-decoration:none;border-radius:999px;padding:13px 24px;border:1px solid transparent;cursor:pointer;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s,background .25s,border-color .25s}
 .btn.pri{background:linear-gradient(135deg,#e39a55,#c97a36);color:var(--copper-ink);box-shadow:0 10px 30px -10px rgba(217,139,69,.65)}
 .btn.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(120%);transition:transform .7s var(--ease)}
 .btn.pri:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(217,139,69,.8)}
@@ -71,7 +74,7 @@ h2{font-size:clamp(1.9rem,3.8vw,3rem)}
 /* nav */
 .skip{position:absolute;top:-100px;right:16px;z-index:40;background:var(--copper);color:var(--copper-ink);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
 .skip:focus{top:calc(12px + env(safe-area-inset-top,0px))}
-.top{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:20;padding-inline:12px}
+.top{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:20;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
 .top .bar{max-width:1180px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 8px;padding-inline-start:20px;border:1px solid var(--hair);border-radius:999px;background:rgba(14,16,19,.5);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);transition:background .3s,box-shadow .3s}
 .top.scrolled .bar{background:rgba(14,16,19,.84);box-shadow:0 18px 44px -22px #000}
 .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;direction:ltr}
@@ -80,7 +83,29 @@ h2{font-size:clamp(1.9rem,3.8vw,3rem)}
 .top .links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.98rem;padding:8px 14px;border-radius:999px;transition:color .2s,background .2s}
 .top .links a:hover,.top .links a.cur{color:var(--fg);background:rgba(255,255,255,.07)}
 .top .btn{padding:10px 20px;font-size:.95rem}
-@media (max-width:900px){.top .links{display:none}}
+.menu{display:none}
+.menu summary{list-style:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--fg);background:var(--glass);border:1px solid var(--hair)}
+.menu summary::-webkit-details-marker{display:none}
+.menu .shut,.menu[open] .open{display:none}
+.menu[open] .shut{display:block}
+.menu[open] summary{border-color:rgba(217,139,69,.6);color:var(--copper-2)}
+.sheet{position:absolute;top:calc(100% + 8px);left:0;right:0;display:grid;gap:2px;padding:8px;border-radius:22px;background:rgba(20,23,28,.98);border:1px solid var(--hair);box-shadow:0 30px 60px -20px #000;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow:auto;overscroll-behavior:contain}
+.menu[open] .sheet{animation:sheet .22s var(--ease)}
+@keyframes sheet{from{opacity:0;transform:translateY(-8px)}}
+.sheet a:not(.btn){display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:14px;text-decoration:none;color:var(--fg);font-weight:600}
+.sheet a.cur{background:rgba(217,139,69,.12);color:var(--copper-2)}
+.sheet .btn{justify-content:center;min-height:48px;margin-top:6px;padding:10px 20px;font-size:1rem}
+@media (max-width:900px){
+  .top .links{display:none}
+  .top .bar{position:relative;gap:8px}
+  .top .bar>.btn{margin-inline-start:auto;min-height:44px;padding-block:0}
+  .menu{display:block;margin-inline-start:52px}
+}
+@media (min-width:561px){.sheet .btn{display:none}}
+@media (max-width:560px){
+  .top .bar>.btn{display:none}
+  .menu{margin-inline-start:auto}
+}
 
 /* hero */
 .hero{position:relative;isolation:isolate;overflow:hidden;margin-top:-62px;min-height:min(100svh,920px);display:grid;align-items:center;padding-block:150px 80px}
@@ -234,13 +259,13 @@ html.js .photo.rvc:not(.vis){clip-path:inset(0 0 100% 0 round 24px)}
 .phone{position:absolute;left:-18px;bottom:0;width:36%;min-width:138px;aspect-ratio:9/17.5;border-radius:26px;padding:7px;background:linear-gradient(160deg,#3a404b,#1a1d23);box-shadow:0 34px 70px -22px #000,0 0 0 1px rgba(255,255,255,.08);transform:rotate(-6deg);animation:floatp 8s ease-in-out infinite}
 @keyframes floatp{50%{transform:rotate(-4deg) translateY(-10px)}}
 .phone .scr{height:100%;border-radius:20px;background:linear-gradient(180deg,#12151a,#0b0d10);display:grid;grid-template-rows:auto auto auto 1fr auto;justify-items:center;gap:6px;padding:14px 10px 12px;text-align:center;overflow:hidden}
-.ph-top{display:flex;align-items:center;gap:6px;font-size:.66rem;color:var(--muted);font-weight:600}
+.ph-top{display:flex;align-items:center;gap:6px;font-size:.7rem;color:var(--muted);font-weight:600}
 .ph-time{font-family:var(--latin);font-weight:600;font-size:clamp(1rem,2.1vw,1.45rem);direction:ltr}
-.ph-pill{display:inline-flex;align-items:center;gap:5px;font-size:.66rem;font-weight:600;color:var(--ok);padding:3px 9px;border-radius:999px;background:rgba(87,194,154,.12);border:1px solid rgba(87,194,154,.3)}
+.ph-pill{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:600;color:var(--ok);padding:3px 9px;border-radius:999px;background:rgba(87,194,154,.12);border:1px solid rgba(87,194,154,.3)}
 .ph-pill i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
 .ph-btn{align-self:center;position:relative;width:62%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:clamp(.8rem,1.5vw,1.05rem);color:var(--copper-ink);background:radial-gradient(circle at 35% 30%,#f6c690,#d98b45 70%);box-shadow:0 0 0 0 rgba(217,139,69,.6);animation:tap 2.6s ease-out infinite}
 @keyframes tap{to{box-shadow:0 0 0 20px rgba(217,139,69,0)}}
-.ph-foot{font-size:.62rem;color:var(--muted)}
+.ph-foot{font-size:.7rem;color:var(--muted)}
 @media (max-width:900px){
   .clock .in{grid-template-columns:1fr}
   .clock-bg{opacity:.12}
@@ -453,7 +478,8 @@ table.grid{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums
 .more summary:hover{border-color:rgba(217,139,69,.6)}
 .more .acts{margin-top:12px}
 .seg-cta{margin-top:22px}
-.seg-cta a{color:var(--copper-2);font-weight:600;text-underline-offset:4px}
+.seg-cta a{display:inline-flex;align-items:center;min-height:44px;color:var(--copper-2);font-weight:600;text-underline-offset:4px}
+.ldp a{padding-block:11px}
 .faq .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
 .qas{border-top:1px solid var(--line)}
 .qa{border-bottom:1px solid var(--line)}
@@ -505,7 +531,7 @@ html[data-motion=off] .flow{transform:none}
   .hero .in{grid-template-columns:1fr;gap:40px}
   .hero::before{background:linear-gradient(to top,var(--bg) 0%,rgba(14,16,19,.55) 40%,rgba(14,16,19,.8) 100%)}
   .hero-bg img{object-position:70% 30%}
-  .mo{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  .mo{position:fixed;top:calc(19px + env(safe-area-inset-top,0px));bottom:auto;right:auto;left:calc(max(12px,env(safe-area-inset-left,0px)) + 61px);width:44px;height:44px;z-index:21}
   footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   footer .in{grid-template-columns:repeat(2,minmax(0,1fr))}
   .f-brand{grid-column:1/-1}
@@ -515,8 +541,28 @@ html[data-motion=off] .flow{transform:none}
   .mbar{justify-content:center}
   .mbar .btn{flex:1;max-width:440px;justify-content:center;min-height:48px}
   .mbar .sq{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--hair);background:var(--glass);color:var(--fg)}
-  .mbar{padding-left:66px}
-  body.past:not(.atform) .mo{bottom:calc(11px + env(safe-area-inset-bottom,0px));right:auto;left:12px;z-index:17;border-radius:14px}
+}
+@media (max-width:560px) and (max-height:620px){.photo{aspect-ratio:16/9}}
+/* a phone held sideways: the picture and the bars leave room for the text */
+@media (max-width:900px) and (orientation:landscape) and (max-height:500px){
+  .hero{padding-block:96px 40px}
+  .pad{padding-block:48px}
+  .seg .in{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px}
+  .seg.flip .in{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+  .seg.flip .seg-media{order:2}
+  .seg-media{position:sticky;top:84px}
+  .photo{aspect-ratio:auto;height:calc(100vh - 160px)}
+  .sheet{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mbar{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .mbar .btn{min-height:44px;padding-block:8px}
+  .mbar .sq{width:44px;height:44px}
+}
+/* touch screens: a tap must not leave a card lifted or lit */
+@media (hover:none){
+  .act:hover,.bx:hover,.segs a:hover,.btn.pri:hover,.btn.ghost:hover,.wa:hover{transform:none}
+  .act:hover,.bx:hover{border-color:var(--line)}
+  .act:hover .ic{background:rgba(217,139,69,.12);color:var(--copper-2);transform:none}
+  [data-spot]:hover .act::before,[data-spot]:hover .bx::before{opacity:0}
 }
 @media (max-width:560px){
   .segs{grid-template-columns:1fr}
@@ -560,6 +606,8 @@ r.setAttribute('data-motion',m);})();
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10-6.500z"/></symbol>
   <symbol id="wa-g" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></symbol>
@@ -588,6 +636,17 @@ r.setAttribute('data-motion',m);})();
       <a href="#faq">שאלות</a>
     </div>
     <a class="btn pri" href="#contact">קבעו הדגמה</a>
+    <details class="menu" id="menu">
+      <summary aria-label="תפריט"><svg aria-hidden="true" focusable="false" class="i open"><use href="#i-menu"/></svg><svg aria-hidden="true" focusable="false" class="i shut"><use href="#i-x"/></svg></summary>
+      <div class="sheet">
+        <a href="#screens">המערכת</a>
+        <a href="#hr">ניהול כוח אדם</a>
+        <a href="#ground">שירותי קרקע</a>
+        <a href="#clock">נוכחות</a>
+        <a href="#faq">שאלות</a>
+        <a class="btn pri" href="#contact">קבעו הדגמה</a>
+      </div>
+    </details>
   </div>
 </nav>
 
@@ -746,7 +805,7 @@ r.setAttribute('data-motion',m);})();
   <div class="in">
     <div class="seg-media">
       <figure class="photo rvc">
-        <img src="img/site.webp" alt="עובדים עם אפודים זוהרים פורקים רכב במחסן בשעת ערב" width="900" height="900" loading="lazy" data-par>
+        <img src="img/site.webp" alt="עובדים עם אפודים זוהרים פורקים רכב במחסן בשעת ערב" width="900" height="900" loading="lazy" decoding="async" data-par>
         <div class="tagf t1" aria-hidden="true"><i></i>דוח שכר, נבדק</div>
         <div class="tagf hold t2" aria-hidden="true"><i></i>חשבונית ללקוח, ממתינה לאישור</div>
       </figure>
@@ -784,7 +843,7 @@ r.setAttribute('data-motion',m);})();
   <div class="in">
     <div class="seg-media">
       <figure class="photo rvc">
-        <img src="img/building.webp" alt="בניין משרדים מזכוכית בשעת שקיעה" width="900" height="600" loading="lazy" data-par>
+        <img src="img/building.webp" alt="בניין משרדים מזכוכית בשעת שקיעה" width="900" height="600" loading="lazy" decoding="async" data-par>
         <div class="tagf t1" aria-hidden="true"><i></i>חיוב אתר, לפי ימי מגורים</div>
         <div class="tagf hold t2" aria-hidden="true"><i></i>ביקורת דירה, נשמרה עם תמונות</div>
       </figure>
@@ -817,7 +876,7 @@ r.setAttribute('data-motion',m);})();
 </section>
 
 <section class="clock pad" id="clock">
-  <div class="clock-bg" aria-hidden="true"><img src="img/worker.webp" alt="" width="900" height="900" loading="lazy"></div>
+  <div class="clock-bg" aria-hidden="true"><img src="img/worker.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
   <div class="in">
     <div>
       <span class="tagno rv">תחום 3</span>
@@ -969,7 +1028,7 @@ r.setAttribute('data-motion',m);})();
 </section>
 
 <section class="contact pad" id="contact">
-  <div class="contact-bg" aria-hidden="true"><img src="img/team.webp" alt="" width="900" height="600" loading="lazy"></div>
+  <div class="contact-bg" aria-hidden="true"><img src="img/team.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></div>
   <div class="in">
     <div class="rv">
       <h2>רוצים לראות את זה על החודש שלכם?</h2>
@@ -988,9 +1047,9 @@ r.setAttribute('data-motion',m);})();
     <div class="form-wrap rv">
     <form id="lead" novalidate action="https://wa.me/972505663330" method="get" target="_blank">
       <p class="formnote full">שדות עם <span class="req">*</span> הם חובה.</p>
-      <label><span>שם מלא <span class="req" aria-hidden="true">*</span></span><input id="f-name" autocomplete="name" maxlength="60" required></label>
-      <label><span>טלפון <span class="req" aria-hidden="true">*</span></span><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" required></label>
-      <label class="full">שם החברה<input id="f-company" autocomplete="organization" maxlength="80"></label>
+      <label><span>שם מלא <span class="req" aria-hidden="true">*</span></span><input id="f-name" autocomplete="name" enterkeyhint="next" maxlength="60" required></label>
+      <label><span>טלפון <span class="req" aria-hidden="true">*</span></span><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" maxlength="25" required></label>
+      <label class="full">שם החברה<input id="f-company" autocomplete="organization" enterkeyhint="next" maxlength="80"></label>
       <label class="full">כמה עובדים יש לכם?
         <select id="f-size">
           <option value="">בחרו</option><option>עד 50</option><option>51 עד 200</option><option>201 עד 1,000</option><option>מעל 1,000</option>
@@ -1011,7 +1070,7 @@ r.setAttribute('data-motion',m);})();
         <span class="formnote">הפרטים נשלחים אלינו, ונפתחת גם הודעת וואטסאפ מוכנה לאליהו.</span>
       </div>
       <p class="formnote full" id="f-sent" role="status" hidden></p>
-      <p class="formnote full" id="f-link" role="status" hidden>אם וואטסאפ לא נפתח: <a id="f-a" href="#" target="_blank" rel="noopener">פתחו את ההודעה כאן</a>, או התקשרו ל-050-566-3330.</p>
+      <p class="formnote full" id="f-link" role="status" hidden>אם וואטסאפ לא נפתח: <a id="f-a" href="#" target="_blank" rel="noopener" aria-label="פתחו את ההודעה כאן, נפתח בלשונית חדשה">פתחו את ההודעה כאן</a>, או התקשרו ל-050-566-3330.</p>
     </form>
     </div>
   </div>
@@ -1078,16 +1137,16 @@ r.setAttribute('data-motion',m);})();
          new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){flowPlay();}else{clearTimeout(ft);ft=null;}});},{threshold:.2}).observe(flow);}
 
   /* scroll-linked pieces */
-  var nav=$('#nav'), prog=$('#progress'), heroBg=$('#heroBg'), pars=$$('[data-par]'), links=$$('.top .links a'), ticking=false;
+  var nav=$('#nav'), prog=$('#progress'), heroBg=$('#heroBg'), pars=$$('[data-par]'), links=$$('.top .links a,.menu .sheet a:not(.btn)'), ticking=false;
   var secs=links.map(function(a){return $(a.getAttribute('href'));});
   function clamp(v){return v<0?0:v>1?1:v;}
   function frame(){
     ticking=false;
     var y=W.pageYOffset, vh=W.innerHeight, max=D.documentElement.scrollHeight-vh;
     prog.style.setProperty('--sp',max>0?clamp(y/max):0);
-    nav.classList.toggle('scrolled',y>30);D.body.classList.toggle('past',y>vh*.7);
-    var cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<vh*.45)cur=i;});
-    links.forEach(function(a,i){a.classList.toggle('cur',i===cur);});
+    nav.classList.toggle('scrolled',y>30);D.body.classList.toggle('past',y>vh*.45);
+    var cur='';secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<vh*.45)cur=links[i].getAttribute('href');});
+    links.forEach(function(a){var on=a.getAttribute('href')===cur;a.classList.toggle('cur',on);if(on){a.setAttribute('aria-current','true');}else{a.removeAttribute('aria-current');}});
     if(off()){lit.classList.remove('live');rail.classList.remove('live');rail.style.setProperty('--p',1);return;}
     if(y<vh*1.2)heroBg.style.setProperty('--hy',(y*.18).toFixed(1)+'px');
     pars.forEach(function(img){var r=img.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<vh){img.style.setProperty('--py',(((r.top+r.height/2)-vh/2)*-.07).toFixed(1)+'px');}});
@@ -1129,6 +1188,16 @@ r.setAttribute('data-motion',m);})();
   if(io){var rest=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('away',!e.isIntersecting);});},{rootMargin:'120px 0px'});
     $$('#main>*').forEach(function(s){rest.observe(s);});
     new IntersectionObserver(function(es){es.forEach(function(e){D.body.classList.toggle('atform',e.isIntersecting);});},{threshold:.15}).observe($('#lead'));}
+
+  /* the phone menu: closes on a choice, on Escape and on a tap outside it */
+  var menu=$('#menu');
+  if(menu){
+    var msum=$('summary',menu), shut=function(back){if(menu.open){menu.open=false;if(back){msum.focus();}}};
+    $$('a',menu).forEach(function(a){a.addEventListener('click',function(){shut();});});
+    D.addEventListener('keydown',function(e){if(e.key==='Escape'){shut(true);}});
+    D.addEventListener('click',function(e){if(!menu.contains(e.target)){shut();}});
+    if(W.matchMedia){var wide=W.matchMedia('(min-width:901px)'), onWide=function(){if(wide.matches){shut();}};if(wide.addEventListener){wide.addEventListener('change',onWide);}else if(wide.addListener){wide.addListener(onWide);}}
+  }
 
   /* the stop / play button */
   var mo=$('#mo');
